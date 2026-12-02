@@ -1,0 +1,323 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #2e7d32;
+  --primary-dark: #1b5e20;
+  --border: #cfd8dc;
+  --bg: #f5f7f6;
+  --text: #212121;
+  --total-bg: #e8f5e9;
+}
+
+body {
+  font-family: 'Kalpurush', sans-serif; /* 🔥 কালপুরুষ ফন্ট */
+  background: var(--bg);
+  color: var(--text);
+  padding: 16px;
+  line-height: 1.5;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* ---------- হেডার ---------- */
+.app-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.app-header h1 {
+  font-size: 1.6rem;
+  color: var(--primary-dark);
+}
+.subtitle {
+  font-size: 0.9rem;
+  color: #607d8b;
+}
+
+/* ---------- হেডিং সেট ---------- */
+.heading-section {
+  background: #fff;
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.heading-section label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: block;
+  margin-bottom: 8px;
+}
+.heading-row {
+  display: flex;
+  gap: 8px;
+}
+
+/* ---------- ইনপুট ---------- */
+input[type="text"],
+input[type="number"] {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  outline: none;
+  transition: border 0.2s;
+}
+input:focus {
+  border-color: var(--primary);
+}
+
+/* ---------- বাটন ---------- */
+.btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  white-space: nowrap;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-success { background: #1976d2; color: #fff; }
+.btn-success:hover { background: #1565c0; }
+.btn-print { background: #455a64; color: #fff; }
+.btn-print:hover { background: #37474f; }
+.btn-save { background: #f57c00; color: #fff; }
+.btn-save:hover { background: #ef6c00; }
+.btn-danger { background: #e53935; color: #fff; }
+.btn-danger:hover { background: #c62828; }
+
+/* ---------- টেবিল ---------- */
+.print-area {
+  background: #fff;
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+/* তারিখের স্টাইল */
+.current-date {
+  text-align: right; 
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #455a64;
+  margin-bottom: 5px;
+  padding-right: 5px;
+}
+
+/* হেডিং — বোল্ড + সেন্টার */
+.table-heading {
+  display: block;
+  width: 100%;
+  text-align: center !important;
+  font-size: 1.35rem;
+  font-weight: 800 !important;
+  color: var(--primary-dark);
+  margin: 0 0 14px 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--primary);
+}
+
+.expense-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  table-layout: fixed;
+}
+
+/* 🔥 দামের ঘর বড় করা হলো */
+.col-name   { width: auto; }
+.col-amount { width: 160px; } 
+.col-action { width: 44px; }
+
+.expense-table th {
+  background: var(--primary);
+  color: #fff;
+  padding: 10px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.expense-table th.amount-col,
+.expense-table td.amount-col {
+  text-align: right;
+  white-space: nowrap; 
+  padding-right: 15px; 
+}
+
+/* 🔥 সংখ্যাকে নির্দিষ্ট প্রস্থ দেওয়া হলো যাতে একদম সোজা থাকে */
+.amount-number {
+  display: inline-block;
+  width: 85px; 
+  text-align: right;
+}
+
+/* 🔥 ডানদিকের ৳ চিহ্নের জন্য নির্দিষ্ট জায়গা */
+.currency-symbol {
+  display: inline-block;
+  width: 25px;
+  text-align: left;
+}
+
+/* সর্বমোট স্টাইল */
+.total-row td {
+  background: var(--total-bg);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--primary-dark);
+  border-top: 2px solid var(--primary);
+  border-bottom: 2px solid var(--primary); 
+  padding-top: 12px;
+  padding-bottom: 12px;
+  padding-right: 15px; /* 🔥 সংখ্যা সোজা করার জন্য padding ঠিক করা হলো */
+  white-space: nowrap;
+}
+
+.delete-btn {
+  background: transparent;
+  border: none;
+  color: #e53935;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.delete-btn:hover { background: #ffebee; }
+
+/* ---------- যোগ করুন সেকশন ---------- */
+.add-section {
+  background: #fff;
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.add-section h3 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+  color: var(--primary-dark);
+}
+.add-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.add-row input[type="text"] { flex: 2; min-width: 160px; }
+.add-row input[type="number"] { flex: 1; min-width: 100px; }
+
+/* ---------- অ্যাকশন ---------- */
+.actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ---------- মোবাইল রেসপন্সিভ ---------- */
+@media (max-width: 480px) {
+  .add-row { flex-direction: column; }
+  .heading-row { flex-direction: column; }
+  .expense-table th, .expense-table td { padding: 8px 6px; font-size: 0.9rem; }
+  .col-amount { width: 120px; }
+}
+
+/* ============================================
+   🖨️ প্রিন্টার স্টাইল (57mm)
+   ============================================ */
+@media print {
+  @page {
+    size: 57mm auto;
+    margin: 0; 
+  }
+
+  body {
+    background: #fff;
+    padding: 4mm 2mm; 
+    font-size: 10px; 
+    line-height: 1.2;
+    width: 57mm; 
+    margin: 0 auto;
+  }
+
+  .no-print { display: none !important; }
+  .app { max-width: 100%; }
+
+  .print-area {
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .current-date {
+    font-size: 11px;
+    color: #000;
+    margin-bottom: 2px;
+    text-align: right; 
+    padding-right: 0;
+  }
+
+  .table-heading {
+    display: block !important;
+    width: 100% !important;
+    text-align: center !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    color: #000 !important;
+    border-bottom: 1px dashed #000;
+    margin: 0 0 4px 0;
+    padding-bottom: 2px;
+  }
+
+  .expense-table {
+    font-size: 10px;
+    table-layout: fixed;
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  /* ৫৭মিমি পেপারে ফিট হওয়ার জন্য জায়গা কমিয়ে দেওয়া হলো */
+  .col-amount { width: 60px !important; } 
+  .col-action { display: none !important; width: 0 !important; }
+
+  /* প্রিন্টে সংখ্যা সোজা করার জন্য */
+  .amount-number { width: 40px !important; }
+  .currency-symbol { width: 15px !important; }
+
+  .expense-table th {
+    background: #fff !important;
+    color: #000 !important;
+    border-bottom: 1px solid #000;
+    padding: 2px;
+    font-weight: bold;
+  }
+
+  .expense-table td {
+    padding: 3px 2px;
+    border-bottom: 1px dashed #555; 
+  }
+
+  .total-row td {
+    background: #fff !important;
+    font-size: 11px !important;
+    font-weight: bold;
+    color: #000 !important;
+    border-top: 1.5px solid #000;
+    border-bottom: 1.5px solid #000;
+    padding: 4px 2px;
+    padding-right: 2px;
+  }
+}
