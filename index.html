@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>দৈনিক খরচের হিসাব</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <!-- 🔥 কালপুরুষ ফন্ট -->
+  <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- হেডার -->
+    <header class="app-header no-print">
+      <h1>📒 দৈনিক খরচের হিসাব</h1>
+      <p class="subtitle">প্রতিদিনের খরচ লিখুন</p>
+    </header>
+
+    <!-- খরচের খাত (হেডিং) ইনপুট -->
+    <section class="heading-section no-print">
+      <label for="headingInput">খরচের খাত:</label>
+      <div class="heading-row">
+        <input type="text" id="headingInput" placeholder="যেমন: ভুট্টা চাষের খরচ" />
+        <button id="setHeadingBtn" class="btn btn-primary">সেট করুন</button>
+      </div>
+    </section>
+
+    <!-- প্রিন্টযোগ্য হিসাবের টেবিল -->
+    <section id="printArea" class="print-area">
+      <div id="currentDate" class="current-date">০১/০১/২০২৬ ইং</div>
+      <h2 id="tableHeading" class="table-heading">ভুট্টা চাষের খরচ</h2>
+
+      <table class="expense-table">
+        <colgroup>
+          <col class="col-name" />
+          <col class="col-amount" />
+          <!-- 🔥 action-col বাদ দেওয়া হলো -->
+        </colgroup>
+        <thead>
+          <tr>
+            <th class="name-col">খরচের নাম</th>
+            <th class="amount-col">দাম</th>
+          </tr>
+        </thead>
+        <tbody id="expenseBody">
+          <!-- খরচের রো এখানে অটো যোগ হবে -->
+        </tbody>
+        <tfoot>
+          <tr class="total-row">
+            <td class="name-col">
+              সর্বমোট <span class="equals-sign">=</span>
+            </td>
+            <td id="totalAmount" class="amount-col">০ ৳</td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <!-- নতুন খরচ যোগ করার ফর্ম -->
+    <section class="add-section no-print">
+      <h3>➕ নতুন খরচ যোগ করুন</h3>
+      <div class="add-row">
+        <input type="text" id="itemName" placeholder="খরচের নাম (যেমন: সার)" />
+        <input type="number" id="itemAmount" placeholder="দাম" min="0" />
+        <button id="addBtn" class="btn btn-success">যোগ করুন</button>
+      </div>
+    </section>
+
+    <!-- অ্যাকশন বাটন -->
+    <section class="actions no-print">
+      <button id="printBtn" class="btn btn-print">🖨️ প্রিন্ট করুন</button>
+      <button id="saveImgBtn" class="btn btn-save">🖼️ সেভ ইমেজ</button>
+      <button id="clearBtn" class="btn btn-danger">🗑️ সব মুছুন</button>
+    </section>
+  </div>
+
+  <!-- html2canvas লাইব্রেরি -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
