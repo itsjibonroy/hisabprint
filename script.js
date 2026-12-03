@@ -186,14 +186,16 @@ saveImgBtn.addEventListener('click', () => {
   });
 });
 
-// সব মুছুন
+// 🔥 শেষের খরচটি মুছে ফেলার লজিক (Undo)
 clearBtn.addEventListener('click', () => {
-  if (state.items.length === 0 && !state.heading) return;
-  if (confirm('সব খরচ মুছে ফেলবেন? এটি ফেরানো যাবে না।')) {
-    state.items = [];
-    state.heading = ''; 
-    render();
+  if (state.items.length > 0) {
+    // state.items এর ভেতরে থাকা একদম শেষের আইটেমটি মুছে ফেলবে
+    state.items.pop();
+    render(); // স্ক্রিন আপডেট করবে
+  } else {
+    alert('মুছে ফেলার জন্য কোনো খরচ নেই!');
   }
+});
 });
 
 // ---------- ইনিশিয়ালাইজ ----------
