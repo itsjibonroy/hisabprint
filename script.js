@@ -67,7 +67,6 @@ function render() {
   expenseBody.innerHTML = '';
 
   if (state.items.length === 0) {
-    // colspan=2 করা হলো কারণ এখন আর ৩টি কলাম নেই
     expenseBody.innerHTML = `
       <tr>
         <td colspan="2" style="text-align:center;color:#90a4ae;padding:16px;">
@@ -78,7 +77,6 @@ function render() {
   } else {
     state.items.forEach((item, index) => {
       const tr = document.createElement('tr');
-      // 🔥 ডিলিট বাটনের td বাদ দেওয়া হলো
       tr.innerHTML = `
         <td class="name-col">${escapeHtml(item.name)}</td>
         <td class="amount-col">
@@ -90,8 +88,6 @@ function render() {
   }
 
   const total = state.items.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
-  
-  // 🔥 সর্বমোটের ক্ষেত্রেও সংখ্যা এবং ৳ আলাদা করা হলো
   totalAmountEl.innerHTML = `<span class="amount-number">${formatMoney(total)}</span> <span class="currency-symbol">৳</span>`;
 }
 
@@ -144,8 +140,6 @@ addBtn.addEventListener('click', function(e) {
   });
 });
 
-// 🔥 ডিলিট বাটন লজিক মুছে ফেলা হলো (expenseBody.addEventListener)
-
 // প্রিন্ট
 printBtn.addEventListener('click', () => {
   if (state.items.length === 0) {
@@ -189,15 +183,13 @@ saveImgBtn.addEventListener('click', () => {
 // 🔥 শেষের খরচটি মুছে ফেলার লজিক (Undo)
 clearBtn.addEventListener('click', () => {
   if (state.items.length > 0) {
-    // state.items এর ভেতরে থাকা একদম শেষের আইটেমটি মুছে ফেলবে
-    state.items.pop();
-    render(); // স্ক্রিন আপডেট করবে
+    state.items.pop(); // শেষের আইটেমটি মুছে ফেলবে
+    render(); 
   } else {
     alert('মুছে ফেলার জন্য কোনো খরচ নেই!');
   }
-});
-});
+}); // এখানে ব্র্যাকেট ঠিক করা হয়েছে
 
 // ---------- ইনিশিয়ালাইজ ----------
-updateCurrentDate(); // পেজ লোড হলেই তারিখ আপডেট হবে
-render(); // সবশেষে রেন্ডার হবে
+updateCurrentDate(); 
+render(); 
