@@ -14,7 +14,7 @@
 }
 
 body {
-  font-family: 'Kalpurush', sans-serif; /* 🔥 কালপুরুষ ফন্ট */
+  font-family: 'Kalpurush', sans-serif;
   background: var(--bg);
   color: var(--text);
   padding: 16px;
@@ -94,6 +94,8 @@ input:focus {
 .btn-success:hover { background: #1565c0; }
 .btn-print { background: #455a64; color: #fff; }
 .btn-print:hover { background: #37474f; }
+.btn-copy { background: #8e24aa; color: #fff; }
+.btn-copy:hover { background: #7b1fa2; }
 .btn-save { background: #f57c00; color: #fff; }
 .btn-save:hover { background: #ef6c00; }
 .btn-danger { background: #e53935; color: #fff; }
@@ -108,7 +110,6 @@ input:focus {
   box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
 
-/* তারিখের স্টাইল */
 .current-date {
   text-align: right; 
   font-size: 1.05rem;
@@ -118,7 +119,6 @@ input:focus {
   padding-right: 5px;
 }
 
-/* হেডিং — বোল্ড + সেন্টার */
 .table-heading {
   display: block;
   width: 100%;
@@ -138,10 +138,8 @@ input:focus {
   table-layout: fixed;
 }
 
-/* 🔥 দামের ঘর বড় করা হলো */
 .col-name   { width: auto; }
 .col-amount { width: 160px; } 
-.col-action { width: 44px; }
 
 .expense-table th {
   background: var(--primary);
@@ -158,21 +156,19 @@ input:focus {
   padding-right: 15px; 
 }
 
-/* 🔥 সংখ্যাকে নির্দিষ্ট প্রস্থ দেওয়া হলো যাতে একদম সোজা থাকে */
+/* 🔥 সংখ্যা এবং ৳ সোজা করার জাদুকরি কোড */
 .amount-number {
   display: inline-block;
   width: 85px; 
   text-align: right;
 }
 
-/* 🔥 ডানদিকের ৳ চিহ্নের জন্য নির্দিষ্ট জায়গা */
 .currency-symbol {
   display: inline-block;
   width: 25px;
   text-align: left;
 }
 
-/* সর্বমোট স্টাইল */
 .total-row td {
   background: var(--total-bg);
   font-weight: 700;
@@ -182,20 +178,14 @@ input:focus {
   border-bottom: 2px solid var(--primary); 
   padding-top: 12px;
   padding-bottom: 12px;
-  padding-right: 15px; /* 🔥 সংখ্যা সোজা করার জন্য padding ঠিক করা হলো */
+  padding-right: 15px; 
   white-space: nowrap;
 }
 
-.delete-btn {
-  background: transparent;
-  border: none;
-  color: #e53935;
-  font-size: 1.1rem;
-  cursor: pointer;
-  padding: 4px 8px;
-  border-radius: 6px;
+.equals-sign {
+  font-weight: 900;
+  margin-left: 2px;
 }
-.delete-btn:hover { background: #ffebee; }
 
 /* ---------- যোগ করুন সেকশন ---------- */
 .add-section {
@@ -289,11 +279,8 @@ input:focus {
     border-collapse: collapse;
   }
   
-  /* ৫৭মিমি পেপারে ফিট হওয়ার জন্য জায়গা কমিয়ে দেওয়া হলো */
   .col-amount { width: 60px !important; } 
-  .col-action { display: none !important; width: 0 !important; }
 
-  /* প্রিন্টে সংখ্যা সোজা করার জন্য */
   .amount-number { width: 40px !important; }
   .currency-symbol { width: 15px !important; }
 
