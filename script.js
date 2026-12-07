@@ -48,6 +48,7 @@ const itemName = document.getElementById('itemName');
 const itemAmount = document.getElementById('itemAmount');
 const addBtn = document.getElementById('addBtn');
 const printBtn = document.getElementById('printBtn');
+const copyTextBtn = document.getElementById('copyTextBtn'); // 🔥 নতুন
 const saveImgBtn = document.getElementById('saveImgBtn');
 const clearBtn = document.getElementById('clearBtn');
 const printArea = document.getElementById('printArea');
@@ -149,6 +150,55 @@ printBtn.addEventListener('click', () => {
   window.print();
 });
 
+// 🔥 টেক্সট কপি করার লজিক
+copyTextBtn.addEventListener('click', () => {
+  if (state.items.length === 0) {
+    alert('প্রথমে কিছু খরচ যোগ করুন');
+    return;
+  }
+
+  let textToCopy = "";
+  const dateStr = document.getElementById('currentDate').textContent;
+  const headingStr = state.heading || 'খরচের হিসাব';
+
+  textToCopy += "--------------------------------\n";
+  textToCopy += `       ${headingStr}\n`;
+  textToCopy += `তারিখ: ${dateStr}\n`;
+  textToCopy += "--------------------------------\n";
+  textToCopy += "খরচের নাম           দাম\n";
+  textToCopy += "--------------------------------\n";
+
+  state.items.forEach(item => {
+    let name = item.name;
+    let amountStr = formatMoney(item.amount) + " ৳";
+    
+    // লেখা সোজা রাখার জন্য স্পেস (নোট অ্যাপে পেস্ট করার জন্য)
+    let spacesCount = 22 - name.length; 
+    if(spacesCount < 2) spacesCount = 2;
+    let spaces = " ".repeat(spacesCount);
+    
+    textToCopy += `${name}${spaces}${amountStr}\n`;
+  });
+
+  const total = state.items.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+  let totalStr = formatMoney(total) + " ৳";
+  let totalName = "সর্বমোট = ";
+  let totalSpaces = 22 - totalName.length;
+  if(totalSpaces < 2) totalSpaces = 2;
+
+  textToCopy += "--------------------------------\n";
+  textToCopy += `${totalName}${" ".repeat(totalSpaces)}${totalStr}\n`;
+  textToCopy += "--------------------------------\n";
+
+  // ক্লিপবোর্ডে কপি করা
+  navigator.clipboard.writeText(textToCopy).then(() => {
+    alert('✅ হিসাবটি টেক্সট আকারে কপি হয়েছে!\n\nএখন আপনার প্রিন্টার অ্যাপে গিয়ে পেস্ট (Paste) করুন।');
+  }).catch(err => {
+    console.error('কপি করা যায়নি: ', err);
+    alert('দুঃখিত, কপি করা যায়নি। আবার চেষ্টা করুন।');
+  });
+});
+
 // সেভ ইমেজ (JPG)
 saveImgBtn.addEventListener('click', () => {
   if (state.items.length === 0) {
@@ -180,15 +230,15 @@ saveImgBtn.addEventListener('click', () => {
   });
 });
 
-// 🔥 শেষের খরচটি মুছে ফেলার লজিক (Undo)
+// 🔥 শেষের খরচটি মুছে ফেলার লজিক
 clearBtn.addEventListener('click', () => {
   if (state.items.length > 0) {
-    state.items.pop(); // শেষের আইটেমটি মুছে ফেলবে
+    state.items.pop(); // একদম শেষের আইটেমটি মুছে ফেলবে
     render(); 
   } else {
     alert('মুছে ফেলার জন্য কোনো খরচ নেই!');
   }
-}); // এখানে ব্র্যাকেট ঠিক করা হয়েছে
+});
 
 // ---------- ইনিশিয়ালাইজ ----------
 updateCurrentDate(); 
