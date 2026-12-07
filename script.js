@@ -150,7 +150,7 @@ printBtn.addEventListener('click', () => {
   window.print();
 });
 
-// 🔥 টেক্সট কপি করার লজিক
+// 🔥 টেক্সট কপি করার লজিক (POS প্রিন্টারের জন্য)
 copyTextBtn.addEventListener('click', () => {
   if (state.items.length === 0) {
     alert('প্রথমে কিছু খরচ যোগ করুন');
@@ -172,22 +172,19 @@ copyTextBtn.addEventListener('click', () => {
     let name = item.name;
     let amountStr = formatMoney(item.amount) + " ৳";
     
-    // লেখা সোজা রাখার জন্য স্পেস (নোট অ্যাপে পেস্ট করার জন্য)
-    let spacesCount = 22 - name.length; 
-    if(spacesCount < 2) spacesCount = 2;
-    let spaces = " ".repeat(spacesCount);
+    // 🔥 লেখা সোজা রাখার জন্য ডট (....) ব্যবহার করা হলো
+    let dotsCount = 16 - name.length; 
+    if(dotsCount < 2) dotsCount = 2;
+    let dots = " " + ".".repeat(dotsCount) + " ";
     
-    textToCopy += `${name}${spaces}${amountStr}\n`;
+    textToCopy += `${name}${dots}${amountStr}\n`;
   });
 
   const total = state.items.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
   let totalStr = formatMoney(total) + " ৳";
-  let totalName = "সর্বমোট = ";
-  let totalSpaces = 22 - totalName.length;
-  if(totalSpaces < 2) totalSpaces = 2;
-
+  
   textToCopy += "--------------------------------\n";
-  textToCopy += `${totalName}${" ".repeat(totalSpaces)}${totalStr}\n`;
+  textToCopy += `সর্বমোট = ${totalStr}\n`;
   textToCopy += "--------------------------------\n";
 
   // ক্লিপবোর্ডে কপি করা
